@@ -1,0 +1,56 @@
+{
+  "name": "skill-coach",
+  "displayName": "Skill Coach",
+  "description": "AI-powered skill analysis",
+  "version": "0.0.1",
+  "publisher": "YOUR_PUBLISHER_ID",
+  "categories": ["Other", "Programming Languages"],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/YOUR_USERNAME/skill-coach"
+  },
+  "homepage": "https://github.com/YOUR_USERNAME/skill-coach",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "main": "./out/extension.js",
+  "activationEvents": [
+    "onView:skillCoachAnalysis",
+    "onCommand:skillCoach.login"
+  ],
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "skillCoachContainer",
+          "title": "Skill Coach",
+          "icon": "media/icon.png"
+        }
+      ]
+    },
+    "views": {
+      "skillCoachContainer": [
+        {
+          "id": "skillCoachAnalysis",
+          "name": "Analysis",
+          "type": "webview"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "skillCoach.login",
+        "title": "Skill Coach: Login"
+      }
+    ]
+  },
+  "scripts": {
+    "compile": "tsc -p ./"
+  },
+  "devDependencies": {
+    "@types/node": "^18.0.0",
+    "@types/node-fetch": "^2.6.13",
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.3.3"
+  }
+}
